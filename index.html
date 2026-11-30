@@ -6,6 +6,8 @@
 <title>Seminar Series</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" href="data.json" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
@@ -19,14 +21,36 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif)}
-.wrap{max-width:820px;margin:0 auto;padding:56px 24px 80px}
-h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px;font-weight:600}
-.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.wrap{max-width:1400px;margin:0 100px;padding:56px 12px 80px}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px;font-weight:600;text-align:left}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch;text-align:left}
+.main-layout{display:flex;gap:30px;align-items:flex-start;border-bottom:1px solid var(--rule)}
+.sidebar{flex:0 0 25%;max-width:25%;position:sticky;top:0;padding-top:24px}
+.main-content{flex:1;min-width:0}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--sans)}
-.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--rule);border-radius:4px;font:inherit;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:.88rem;padding:4px 11px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--muted);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.past-header{position:sticky;top:0;background:var(--paper);z-index:50;padding-top:24px;padding-bottom:12px}
+.past-header h2{margin-top:0}
+.sidebar h2{margin-top:0}
+.controls>input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--rule);border-radius:4px;font:inherit;color:var(--ink)}
+.dropdown{position:relative;display:inline-block}
+.dropdown-btn{font:inherit;font-size:.88rem;padding:8px 14px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;min-width:180px}
+.dropdown-btn::after{content:'▼';font-size:.7em;margin-left:auto;color:var(--muted)}
+.dropdown-btn.active::after{content:'▲'}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:100;min-width:240px;max-height:280px;overflow:hidden;background:#fff;border:1px solid var(--rule);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.12);margin-top:4px;flex-direction:column}
+.dropdown-menu.show{display:flex}
+.dropdown-search{padding:8px;border-bottom:1px solid var(--rule)}
+.dropdown-search input{width:100%;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;font:inherit;font-size:.88rem}
+.dropdown-list{overflow-y:auto;padding:4px 0;flex:1}
+.dropdown-item{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;font-size:.88rem}
+.dropdown-item:hover{background:var(--tint)}
+.dropdown-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.dropdown-item label{cursor:pointer;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dropdown-item.hidden{display:none}
+.dropdown-clear{padding:8px;border-top:1px solid var(--rule);text-align:center}
+.dropdown-clear button{font:inherit;font-size:.82rem;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline}
+.selected-tags{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:4px}
+.selected-tag{font-family:var(--sans);font-size:.82rem;background:var(--tint);color:var(--accent);padding:3px 8px;border-radius:3px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.selected-tag:hover{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h2{font-size:1.5rem;margin:48px 0 4px;font-weight:600}
 .count{font-family:var(--sans);color:var(--muted);font-size:.92rem;margin:0 0 8px}
@@ -54,7 +78,8 @@ footer{margin-top:56px;font-family:var(--sans);font-size:.9rem;color:var(--muted
 footer a{color:var(--accent)}
 footer p{margin:0 0 6px}
 .contacts{list-style:none;margin:0;padding:0}
-@media(max-width:560px){.talk{grid-template-columns:1fr;gap:6px}.date{text-align:left}.date b,.date span{display:inline;margin-right:6px}h1{font-size:2rem}}
+@media(max-width:900px){.main-layout{flex-direction:column}.sidebar{flex:none;max-width:100%;width:100%;position:static}}
+@media(max-width:560px){.wrap{margin:0 auto}.talk{grid-template-columns:1fr;gap:6px}.date{text-align:left}.date b,.date span{display:inline;margin-right:6px}h1{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -62,19 +87,20 @@ footer p{margin:0 0 6px}
   <h1 id="title">Seminar Series</h1>
   <p class="sub" id="subtitle"></p>
 
-  <div class="controls">
-    <input id="q" type="search" placeholder="Search by speaker, title or topic" aria-label="Search talks">
-    <div class="chips" id="chips" aria-label="Filter by topic"></div>
+  <div class="main-layout">
+    <div class="sidebar" id="upcoming"><p class="empty">Loading talks…</p></div>
+    <div class="main-content">
+      <div id="past"><p class="empty">Loading talks…</p></div>
+    </div>
   </div>
-
-  <div id="app"><p class="empty">Loading talks…</p></div>
   <footer id="foot"></footer>
 </main>
 
 <script>
 (function(){
-  var data, offset = "+05:30", activeTag = null;
-  var app = document.getElementById("app");
+  var data, offset = "+05:30", activeTags = [], activeTopics = [];
+  var upcomingEl = document.getElementById("upcoming");
+  var pastEl = document.getElementById("past");
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
@@ -118,20 +144,53 @@ footer p{margin:0 0 6px}
   }
 
   function matches(t,q){
-    if(activeTag && (t.tags||[]).indexOf(activeTag)<0) return false;
+    if(activeTopics.length>0){
+      var talkTopics=t.topics||[];
+      var hasAllTopics=activeTopics.every(function(topic){return talkTopics.indexOf(topic)>=0});
+      if(!hasAllTopics) return false;
+    }
+    if(activeTags.length>0){
+      var talkTags=t.tags||[];
+      var hasAllTags=activeTags.every(function(tag){return talkTags.indexOf(tag)>=0});
+      if(!hasAllTags) return false;
+    }
     if(!q) return true;
-    return [t.title,t.speaker,t.affiliation,t.venue,t.abstract,(t.tags||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>=0;
+    return [t.title,t.speaker,t.affiliation,t.venue,t.abstract,(t.tags||[]).join(" "),(t.topics||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>=0;
   }
 
-  function section(name,list,upcoming,emptyMsg){
-    return '<h2>'+name+'</h2><p class="count">'+list.length+(list.length===1?' talk':' talks')+'</p>'+
-      (list.length?list.map(function(t){return card(t,upcoming)}).join(""):'<p class="empty">'+emptyMsg+'</p>');
+  function section(name,list,upcoming,emptyMsg,includeControls){
+    var html=includeControls?'<div class="past-header">':'';
+    html+='<h2>'+name+'</h2><p class="count">'+list.length+(list.length===1?' talk':' talks')+'</p>';
+    if(includeControls){
+      html+='<div class="controls">'+
+        '<input id="q" type="search" placeholder="Search by speaker, title or topic" aria-label="Search talks">'+
+        '<div class="dropdown" id="topicDropdown">'+
+          '<button type="button" class="dropdown-btn" id="topicDropdownBtn">Topics</button>'+
+          '<div class="dropdown-menu" id="topicDropdownMenu">'+
+            '<div class="dropdown-search"><input type="text" id="topicSearch" placeholder="Search topics..." aria-label="Search topics"></div>'+
+            '<div class="dropdown-list" id="topicList"></div>'+
+            '<div class="dropdown-clear"><button type="button" id="clearTopics">Clear all</button></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="dropdown" id="tagDropdown">'+
+          '<button type="button" class="dropdown-btn" id="tagDropdownBtn">Tags</button>'+
+          '<div class="dropdown-menu" id="tagDropdownMenu">'+
+            '<div class="dropdown-search"><input type="text" id="tagSearch" placeholder="Search tags..." aria-label="Search tags"></div>'+
+            '<div class="dropdown-list" id="tagList"></div>'+
+            '<div class="dropdown-clear"><button type="button" id="clearTags">Clear all</button></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="selected-tags" id="selectedFilters"></div>'+
+      '</div></div>';
+    }
+    html+=(list.length?list.map(function(t){return card(t,upcoming)}).join(""):'<p class="empty">'+emptyMsg+'</p>');
+    return html;
   }
 
   function typeset(){
     if(!window.renderMathInElement) return;
     try{
-      renderMathInElement(app,{
+      renderMathInElement(document.querySelector(".main-layout"),{
         delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],
         throwOnError:false
       });
@@ -140,25 +199,146 @@ footer p{margin:0 0 6px}
   window.addEventListener("load",typeset);
 
   function render(){
-    var q=document.getElementById("q").value.trim().toLowerCase(), now=new Date();
+    var qEl=document.getElementById("q");
+    var searchVal=qEl?qEl.value:"";
+    var q=searchVal.trim().toLowerCase(), now=new Date();
     var all=data.talks.filter(function(t){return matches(t,q)});
     var up=all.filter(function(t){return when(t,"end")>=now}).sort(function(a,b){return when(a,"start")-when(b,"start")});
     var past=all.filter(function(t){return when(t,"end")<now}).sort(function(a,b){return when(b,"start")-when(a,"start")});
-    app.innerHTML=section("Upcoming talks",up,true,"No upcoming talks match. Check back soon.")+section("Past talks",past,false,"No past talks match.");
+    upcomingEl.innerHTML=section("Upcoming talks",up,true,"No upcoming talks match. Check back soon.",false);
+    pastEl.innerHTML=section("Past talks",past,false,"No past talks match.",true);
+    document.getElementById("q").value=searchVal;
+    document.getElementById("q").addEventListener("input",render);
+    buildDropdowns();
     typeset();
   }
 
-  function buildChips(){
-    var tags=[];data.talks.forEach(function(t){(t.tags||[]).forEach(function(x){if(tags.indexOf(x)<0)tags.push(x)})});
-    tags.sort();
-    var box=document.getElementById("chips");
-    box.innerHTML=tags.map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-tag="'+esc(x)+'">'+esc(x)+'</button>'}).join("");
-    box.addEventListener("click",function(e){
-      var b=e.target.closest(".chip");if(!b)return;
-      activeTag=(activeTag===b.dataset.tag)?null:b.dataset.tag;
-      box.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.tag===activeTag))});
+  function buildDropdown(config){
+    var allItems=[];
+    data.talks.forEach(function(t){
+      (t[config.field]||[]).forEach(function(x){if(allItems.indexOf(x)<0)allItems.push(x)});
+    });
+    allItems.sort();
+    var listEl=document.getElementById(config.listId);
+    var btn=document.getElementById(config.btnId);
+    var menu=document.getElementById(config.menuId);
+    var searchEl=document.getElementById(config.searchId);
+    var clearBtn=document.getElementById(config.clearId);
+
+    listEl.innerHTML=allItems.map(function(x,i){
+      return '<div class="dropdown-item" data-value="'+esc(x)+'"><input type="checkbox" id="'+config.field+'-'+i+'" value="'+esc(x)+'"><label for="'+config.field+'-'+i+'">'+esc(x)+'</label></div>';
+    }).join("");
+
+    function updateDisplay(){
+      var active=config.getActive();
+      btn.textContent=active.length?config.label+' ('+active.length+')':config.label;
+      updateSelectedFilters();
+    }
+
+    function syncCheckboxes(){
+      var active=config.getActive();
+      listEl.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
+        cb.checked=active.indexOf(cb.value)>=0;
+      });
+    }
+
+    btn.addEventListener("click",function(e){
+      e.stopPropagation();
+      document.querySelectorAll(".dropdown-menu.show").forEach(function(m){if(m!==menu){m.classList.remove("show");m.previousElementSibling.classList.remove("active")}});
+      var isOpen=menu.classList.contains("show");
+      menu.classList.toggle("show");
+      btn.classList.toggle("active");
+      if(!isOpen){searchEl.value="";filterItems("");searchEl.focus();}
+    });
+
+    document.addEventListener("click",function(e){
+      if(!e.target.closest("#"+config.dropdownId)){
+        menu.classList.remove("show");
+        btn.classList.remove("active");
+      }
+    });
+
+    function filterItems(q){
+      var lower=q.toLowerCase();
+      listEl.querySelectorAll(".dropdown-item").forEach(function(item){
+        var val=item.dataset.value.toLowerCase();
+        item.classList.toggle("hidden",val.indexOf(lower)<0);
+      });
+    }
+
+    searchEl.addEventListener("input",function(){filterItems(this.value)});
+    searchEl.addEventListener("click",function(e){e.stopPropagation()});
+
+    listEl.addEventListener("change",function(e){
+      var cb=e.target;
+      if(cb.type!=="checkbox")return;
+      config.setActive(cb.value,cb.checked);
+      updateDisplay();
       render();
     });
+
+    clearBtn.addEventListener("click",function(e){
+      e.stopPropagation();
+      config.clearActive();
+      syncCheckboxes();
+      updateDisplay();
+      render();
+    });
+
+    syncCheckboxes();
+    updateDisplay();
+    return {updateDisplay:updateDisplay,syncCheckboxes:syncCheckboxes};
+  }
+
+  var topicDropdown,tagDropdown;
+
+  function updateSelectedFilters(){
+    var selectedDiv=document.getElementById("selectedFilters");
+    var items=[];
+    activeTopics.forEach(function(t){items.push({type:"topic",value:t})});
+    activeTags.forEach(function(t){items.push({type:"tag",value:t})});
+    selectedDiv.innerHTML=items.map(function(item){
+      return '<span class="selected-tag" data-remove-type="'+item.type+'" data-remove-value="'+esc(item.value)+'" aria-label="Remove '+esc(item.value)+'"><small>'+esc(item.type)+':</small> '+esc(item.value)+' &times;</span>';
+    }).join("");
+  }
+
+  function setupSelectedFiltersClick(){
+    document.getElementById("selectedFilters").addEventListener("click",function(e){
+      var tag=e.target.closest(".selected-tag");
+      if(!tag)return;
+      var type=tag.dataset.removeType;
+      var value=tag.dataset.removeValue;
+      if(type==="topic"){
+        activeTopics=activeTopics.filter(function(t){return t!==value});
+        topicDropdown.syncCheckboxes();
+        topicDropdown.updateDisplay();
+      }else{
+        activeTags=activeTags.filter(function(t){return t!==value});
+        tagDropdown.syncCheckboxes();
+        tagDropdown.updateDisplay();
+      }
+      render();
+    });
+  }
+
+  function buildDropdowns(){
+    topicDropdown=buildDropdown({
+      field:"topics",label:"Topics",dropdownId:"topicDropdown",
+      btnId:"topicDropdownBtn",menuId:"topicDropdownMenu",
+      listId:"topicList",searchId:"topicSearch",clearId:"clearTopics",
+      getActive:function(){return activeTopics},
+      setActive:function(v,add){if(add){if(activeTopics.indexOf(v)<0)activeTopics.push(v)}else{activeTopics=activeTopics.filter(function(t){return t!==v})}},
+      clearActive:function(){activeTopics=[]}
+    });
+    tagDropdown=buildDropdown({
+      field:"tags",label:"Tags",dropdownId:"tagDropdown",
+      btnId:"tagDropdownBtn",menuId:"tagDropdownMenu",
+      listId:"tagList",searchId:"tagSearch",clearId:"clearTags",
+      getActive:function(){return activeTags},
+      setActive:function(v,add){if(add){if(activeTags.indexOf(v)<0)activeTags.push(v)}else{activeTags=activeTags.filter(function(t){return t!==v})}},
+      clearActive:function(){activeTags=[]}
+    });
+    setupSelectedFiltersClick();
   }
 
   fetch("data.json",{cache:"no-cache"}).then(function(r){
@@ -172,8 +352,7 @@ footer p{margin:0 0 6px}
     var people=(s.contacts||[]).filter(function(c){return c&&c.email});
     if(!people.length&&s.contact)people=[{email:s.contact}];
     if(people.length)document.getElementById("foot").innerHTML='<p>Questions about the series? Contact the organisers:</p><ul class="contacts">'+people.map(function(c){return '<li>'+(c.name?esc(c.name)+', ':'')+'<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></li>'}).join("")+'</ul>';
-    buildChips();render();
-    document.getElementById("q").addEventListener("input",render);
+    render();
     app.addEventListener("click",function(e){
       var b=e.target.closest("[data-ics]");if(!b)return;
       var t=data.talks.filter(function(x){return x.id===b.dataset.ics})[0];if(t)downloadIcs(t);

@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Seminar Series",
+    "title": "ISI-GEM Series",
     "subtitle": "Talks from researchers across the department. Everyone is welcome.",
     "utcOffset": "+05:30",
     "contacts": [
@@ -22,6 +22,7 @@
       "venue": "2nd Floor Auditorium",
       "abstract": "Iwasawa theory is the study of arithmetically interesting objects along an infinite tower of number fields. In this talk, I will survey classical Iwasawa theory as developed by Kenkichi Iwasawa himself. He studied $\\mathbb{Z}_p$-extensions of number fields with the aim of understanding how the $p$-part of the class group varies up the tower. The theory is quite powerful and yields some interesting results about how the class number grows in such towers. If time permits, I will mention some settings to which the theory has been adapted.",
       "tags": ["Number Theory","Iwasawa Theory"],
+      "topics": ["Number Theory","Algebraic Number Theory"],
       "notes": []
     }
   ]
