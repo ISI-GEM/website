@@ -1,0 +1,28 @@
+{
+  "site": {
+    "title": "Seminar Series",
+    "subtitle": "Talks from researchers across the department. Everyone is welcome.",
+    "utcOffset": "+05:30",
+    "contacts": [
+      { "name": "Emmanuel Khiangte", "email": "rs_math2502@isibang.ac.in " },
+      { "name": "Gahin Maiti", "email": "rs_math2203@isibang.ac.in" },
+      { "name": "Raushan Toor Nair", "email": "rs_math2103@isibang.ac.in" }
+    ]
+  },
+  "talks": [
+    {
+      "id": "2026-11-13-nandagopal",
+      "title": "An Introduction to Iwasawa Theory",
+      "speaker": "Nandagopal R",
+      "email": "",
+      "affiliation": "",
+      "date": "2026-11-13",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "2nd Floor Auditorium",
+      "abstract": "Iwasawa theory is the study of arithmetically interesting objects along an infinite tower of number fields. In this talk, I will survey classical Iwasawa theory as developed by Kenkichi Iwasawa himself. He studied $\\mathbb{Z}_p$-extensions of number fields with the aim of understanding how the $p$-part of the class group varies up the tower. The theory is quite powerful and yields some interesting results about how the class number grows in such towers. If time permits, I will mention some settings to which the theory has been adapted.",
+      "tags": ["Number Theory","Iwasawa Theory"],
+      "notes": []
+    }
+  ]
+}
