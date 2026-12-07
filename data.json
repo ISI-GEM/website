@@ -23,6 +23,23 @@
       "abstract": "Iwasawa theory is the study of arithmetically interesting objects along an infinite tower of number fields. In this talk, I will survey classical Iwasawa theory as developed by Kenkichi Iwasawa himself. He studied $\\mathbb{Z}_p$-extensions of number fields with the aim of understanding how the $p$-part of the class group varies up the tower. The theory is quite powerful and yields some interesting results about how the class number grows in such towers. If time permits, I will mention some settings to which the theory has been adapted.",
       "tags": ["Number Theory","Iwasawa Theory"],
       "topics": ["Number Theory","Algebraic Number Theory"],
+      "notes": [
+        { "label": "Notes (PDF)", "url": "notes/Intro_to_Iwasawa_Theory.pdf"}
+      ]
+    },
+    {
+      "id": "2026-12-11-kuldeep",
+      "title": "Limit Theorems for Additive Statistics on Interacting Particle Systems",
+      "speaker": "Kuldeep Guha Mazumder",
+      "email": "",
+      "affiliation": "",
+      "date": "2026-12-11",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "2nd Floor Auditorium",
+      "abstract": "Interacting particle systems are continuous-time Markov processes taking values in $\\mathbb{Y}^V$, where V is the vertex set of a locally finite graph and $\\mathbb{Y}$ is a Polish space. Their local dynamics are governed by jump rate kernels depending on neighbouring configurations. This talk concerns spatial limit theorems for some additive statistics on interacting particle systems on Cayley graphs. We establish laws of large numbers and central limit theorems for such statistics, allowing for ergodic and mixing initial configurations. This extends classical results, which largely focus on independent initial configurations on $\\mathbb{Z}^d$. Applications to interacting particle systems with initial states given by Gibbs measures in the Dobrushin uniqueness regime, as well as continuum particle systems, are discussed.",
+      "tags": ["Probability Theory","Graphs"],
+      "topics": ["Probability Theory","Graph Theory"],
       "notes": []
     }
   ]
