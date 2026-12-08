@@ -21,11 +21,16 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif)}
-.wrap{max-width:1400px;margin:0 100px;padding:56px 12px 80px}
+.wrap{max-width:1400px;margin:0 100px 0 250px;padding:56px 12px 80px}
+.header-row{display:flex;align-items:stretch;gap:24px;margin-bottom:32px}
+.header-logo{width:80px;height:auto;object-fit:contain}
+.gem-header{display:grid;grid-template-columns:auto 1fr;gap:0 12px;font-family:var(--sans);align-content:space-between}
+.gem-header .letter{font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1;border-right:2px solid var(--accent);padding-right:12px}
+.gem-header .expand{font-size:1rem;color:var(--ink);line-height:1;align-self:center}
 h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px;font-weight:600;text-align:left}
 .sub{color:var(--muted);margin:0 0 32px;max-width:60ch;text-align:left}
-.main-layout{display:flex;gap:30px;align-items:flex-start;border-bottom:1px solid var(--rule)}
-.sidebar{flex:0 0 25%;max-width:25%;position:sticky;top:0;padding-top:24px}
+.main-layout{display:flex;flex-direction:column;gap:30px;border-bottom:1px solid var(--rule)}
+.sidebar{width:100%;position:static;padding-top:24px}
 .main-content{flex:1;min-width:0}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--sans)}
 .past-header{position:sticky;top:0;background:var(--paper);z-index:50;padding-top:24px;padding-bottom:12px}
@@ -78,12 +83,21 @@ footer{margin-top:56px;font-family:var(--sans);font-size:.9rem;color:var(--muted
 footer a{color:var(--accent)}
 footer p{margin:0 0 6px}
 .contacts{list-style:none;margin:0;padding:0}
-@media(max-width:900px){.main-layout{flex-direction:column}.sidebar{flex:none;max-width:100%;width:100%;position:static}}
-@media(max-width:560px){.wrap{margin:0 auto}.talk{grid-template-columns:1fr;gap:6px}.date{text-align:left}.date b,.date span{display:inline;margin-right:6px}h1{font-size:2rem}}
+
+@media(max-width:900px){.wrap{margin:0 auto}}
+@media(max-width:560px){.talk{grid-template-columns:1fr;gap:6px}.date{text-align:left}.date b,.date span{display:inline;margin-right:6px}h1{font-size:2rem}}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <div class="header-row">
+    <img src="https://www.isibang.ac.in/~adean/images/logo.jpg" alt="ISI Logo" class="header-logo">
+    <div class="gem-header">
+      <div class="letter">G</div><div class="expand">Graduate</div>
+      <div class="letter">E</div><div class="expand">Expositions in</div>
+      <div class="letter">M</div><div class="expand">Maths</div>
+    </div>
+  </div>
   <h1 id="title">Seminar Series</h1>
   <p class="sub" id="subtitle"></p>
 
@@ -98,7 +112,7 @@ footer p{margin:0 0 6px}
 
 <script>
 (function(){
-  var data, offset = "+05:30", activeTags = [], activeTopics = [];
+  var data, offset = "+05:30", activeTopics = [];
   var upcomingEl = document.getElementById("upcoming");
   var pastEl = document.getElementById("past");
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -130,14 +144,14 @@ footer p{margin:0 0 6px}
 
   function card(t,upcoming){
     var p=ymd(t);
-    var tags=(t.tags||[]).map(function(x){return "<span>"+esc(x)+"</span>"}).join("");
+    
     var notes=(t.notes||[]).map(function(n){return '<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.label)+'</a>'}).join("");
     var cal=upcoming?'<a href="'+esc(gcalUrl(t))+'" target="_blank" rel="noopener">Add to Google Calendar</a><button type="button" data-ics="'+esc(t.id)+'">Download .ics</button>':"";
     return '<article class="talk"><div class="date"><b>'+p.d+'</b><span>'+MONTHS[p.m]+' '+p.y+'</span></div><div>'+
       '<h3>'+esc(t.title)+'</h3>'+
       '<p class="who">'+esc(t.speaker)+(t.affiliation?', <em>'+esc(t.affiliation)+'</em>':'')+(t.email?' <a class="mail" href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'')+'</p>'+
       '<p class="meta">'+dayName(t)+', '+clock(t.start)+' to '+clock(t.end)+'. '+esc(t.venue||"Venue to be announced")+'</p>'+
-      (tags?'<div class="tags">'+tags+'</div>':'')+
+      
       (t.abstract?'<details><summary>Abstract</summary><p>'+esc(t.abstract)+'</p></details>':'')+
       ((notes||cal)?'<div class="actions">'+notes+cal+'</div>':'')+
       '</div></article>';
@@ -149,13 +163,8 @@ footer p{margin:0 0 6px}
       var hasAllTopics=activeTopics.every(function(topic){return talkTopics.indexOf(topic)>=0});
       if(!hasAllTopics) return false;
     }
-    if(activeTags.length>0){
-      var talkTags=t.tags||[];
-      var hasAllTags=activeTags.every(function(tag){return talkTags.indexOf(tag)>=0});
-      if(!hasAllTags) return false;
-    }
     if(!q) return true;
-    return [t.title,t.speaker,t.affiliation,t.venue,t.abstract,(t.tags||[]).join(" "),(t.topics||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>=0;
+    return [t.title,t.speaker,t.affiliation,t.venue,t.abstract,(t.topics||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>=0;
   }
 
   function section(name,list,upcoming,emptyMsg,includeControls){
@@ -172,14 +181,7 @@ footer p{margin:0 0 6px}
             '<div class="dropdown-clear"><button type="button" id="clearTopics">Clear all</button></div>'+
           '</div>'+
         '</div>'+
-        '<div class="dropdown" id="tagDropdown">'+
-          '<button type="button" class="dropdown-btn" id="tagDropdownBtn">Tags</button>'+
-          '<div class="dropdown-menu" id="tagDropdownMenu">'+
-            '<div class="dropdown-search"><input type="text" id="tagSearch" placeholder="Search tags..." aria-label="Search tags"></div>'+
-            '<div class="dropdown-list" id="tagList"></div>'+
-            '<div class="dropdown-clear"><button type="button" id="clearTags">Clear all</button></div>'+
-          '</div>'+
-        '</div>'+
+        
         '<div class="selected-tags" id="selectedFilters"></div>'+
       '</div></div>';
     }
@@ -290,13 +292,12 @@ footer p{margin:0 0 6px}
     return {updateDisplay:updateDisplay,syncCheckboxes:syncCheckboxes};
   }
 
-  var topicDropdown,tagDropdown;
+  var topicDropdown;
 
   function updateSelectedFilters(){
     var selectedDiv=document.getElementById("selectedFilters");
     var items=[];
-    activeTopics.forEach(function(t){items.push({type:"topic",value:t})});
-    activeTags.forEach(function(t){items.push({type:"tag",value:t})});
+    activeTopics.forEach(function(t){items.push({type:"topic",value:t})})
     selectedDiv.innerHTML=items.map(function(item){
       return '<span class="selected-tag" data-remove-type="'+item.type+'" data-remove-value="'+esc(item.value)+'" aria-label="Remove '+esc(item.value)+'"><small>'+esc(item.type)+':</small> '+esc(item.value)+' &times;</span>';
     }).join("");
@@ -312,10 +313,6 @@ footer p{margin:0 0 6px}
         activeTopics=activeTopics.filter(function(t){return t!==value});
         topicDropdown.syncCheckboxes();
         topicDropdown.updateDisplay();
-      }else{
-        activeTags=activeTags.filter(function(t){return t!==value});
-        tagDropdown.syncCheckboxes();
-        tagDropdown.updateDisplay();
       }
       render();
     });
@@ -329,14 +326,6 @@ footer p{margin:0 0 6px}
       getActive:function(){return activeTopics},
       setActive:function(v,add){if(add){if(activeTopics.indexOf(v)<0)activeTopics.push(v)}else{activeTopics=activeTopics.filter(function(t){return t!==v})}},
       clearActive:function(){activeTopics=[]}
-    });
-    tagDropdown=buildDropdown({
-      field:"tags",label:"Tags",dropdownId:"tagDropdown",
-      btnId:"tagDropdownBtn",menuId:"tagDropdownMenu",
-      listId:"tagList",searchId:"tagSearch",clearId:"clearTags",
-      getActive:function(){return activeTags},
-      setActive:function(v,add){if(add){if(activeTags.indexOf(v)<0)activeTags.push(v)}else{activeTags=activeTags.filter(function(t){return t!==v})}},
-      clearActive:function(){activeTags=[]}
     });
     setupSelectedFiltersClick();
   }
