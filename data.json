@@ -39,6 +39,20 @@
       "abstract": "Interacting particle systems are continuous-time Markov processes taking values in $\\mathbb{Y}^V$, where V is the vertex set of a locally finite graph and $\\mathbb{Y}$ is a Polish space. Their local dynamics are governed by jump rate kernels depending on neighbouring configurations. This talk concerns spatial limit theorems for some additive statistics on interacting particle systems on Cayley graphs. We establish laws of large numbers and central limit theorems for such statistics, allowing for ergodic and mixing initial configurations. This extends classical results, which largely focus on independent initial configurations on $\\mathbb{Z}^d$. Applications to interacting particle systems with initial states given by Gibbs measures in the Dobrushin uniqueness regime, as well as continuum particle systems, are discussed.",
       "topics": ["Probability Theory","Graph Theory"],
       "notes": []
+    },
+    {
+      "id": "2026-12-18-devendra",
+      "title": "Hypergeometric Abelian Varieties and Triangular Modular Curves",
+      "speaker": "Devendra Tiwari",
+      "email": "",
+      "affiliation": "",
+      "date": "2026-12-18",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "2nd Floor Auditorium",
+      "abstract": " From the classical uniformization of elliptic curves to the computation of periods of Fermat curves, hypergeometric functions have played a distinguished role in connecting algebraic geometry, complex analysis, and arithmetic. Cyclic coverings of the projective line provide a natural geometric setting for studying abelian varieties whose periods satisfy hypergeometric differential equations. The associated monodromy representations connect the geometry of their Jacobians with Fuchsian groups, modular embeddings and finite branched coverings. $\\\\$ In this talk, we will discuss these connections, with particular emphasis on the congruence theory of nonarithmetic triangle groups and the construction of triangular modular curves. I will present recent results concerning explicit realizations of hypergeometric abelian surfaces with real multiplication, their integral homology lattices and the classification of their real projective monodromy representations. We will also examine how reduction of these integral representations gives rise to finite torsion-level covers and how these covers can be identified with, or obtained as pullbacks of, triangular modular curves.",
+      "topics": [],
+      "notes": []
     }
   ]
 }
